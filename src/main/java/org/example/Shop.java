@@ -4,9 +4,9 @@ import lombok.Getter;
 
 @Getter
 public class Shop extends User {
-    private String shopName;
-    private String nif;
-    private String stat;
+    private final String shopName;
+    private final String nif;
+    private final String stat;
 
     public Shop(
             String id,
@@ -16,7 +16,10 @@ public class Shop extends User {
             String email,
             String password,
             String phone,
-            UserStatus status
+            UserStatus status,
+            String shopName,
+            String nif,
+            String stat
     ) {
         super(id, ref, firstName, lastName, email, password, phone, status);
         this.nif = nif;
