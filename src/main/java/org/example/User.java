@@ -6,7 +6,7 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public class User {
-    private String id;
+    private int id;
     private String ref;
     private String firstName;
     private String lastName;
@@ -15,5 +15,11 @@ public class User {
     private String phone;
     private UserStatus status;
 
+    public void enable() {
+        this.status = UserStatus.ENABLED;
+    }
 
+    public void disable() {
+        this.status = UserStatus.DISABLED;
+    }
 }

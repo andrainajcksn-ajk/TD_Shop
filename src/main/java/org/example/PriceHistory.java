@@ -9,7 +9,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @Getter
 public class PriceHistory {
-    private String id;
+    private int id;
     private BigDecimal price;
     private Instant effectiveFrom;
 }
