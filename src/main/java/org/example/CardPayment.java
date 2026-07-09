@@ -14,15 +14,18 @@ public class CardPayment extends Payment {
     private final String bankCompany;
 
     public CardPayment(
-            String id,
-            BigDecimal amountPaid,
-            Instant createdAt,
-            PaymentStatus status
+            String id, BigDecimal amountPaid, Instant createdAt, PaymentStatus status,
+            String cardNumber, Date expirationDate, String cvc, String bankCompany
     ) {
         super(id, amountPaid, createdAt, status);
-        this.cardNumber = getCardNumber();
-        this.bankCompany = getBankCompany();
-        this.expirationDate = getExpirationDate();
-        this.cvc = getCvc();
+        this.cardNumber = cardNumber;
+        this.bankCompany = bankCompany;
+        this.expirationDate = expirationDate;
+        this.cvc = cvc;
+    }
+
+    private boolean isExpired() {
+        Date now = new Date();
+        return this.expirationDate.before(now);
     }
 }
